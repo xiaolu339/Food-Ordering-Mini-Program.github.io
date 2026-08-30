@@ -1,0 +1,52 @@
+<!--pages/order/order.wxml-->
+<view class="page">
+  <!-- 空状态 -->
+  <view wx:if="{{orderList.length === 0}}" class="empty">
+    <text class="empty-emoji">📋</text>
+    <text class="empty-title">暂无订单</text>
+    <text class="empty-sub">点一份好吃的犒劳自己吧</text>
+    <button class="empty-btn" bindtap="goHome" hover-class="btn-hover">去点餐</button>
+  </view>
+
+  <block wx:else>
+    <scroll-view class="order-list" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{orderList}}" wx:key="orderNo" class="order-card">
+        <view class="order-head">
+          <view class="order-head-left">
+            <text class="order-no">订单号 {{item.orderNo}}</text>
+            <text class="order-time">{{item.timeText}}</text>
+          </view>
+          <text class="order-status {{item.status === '已完成' ? 'status-done' : 'status-pending'}}">{{item.status}}</text>
+        </view>
+
+        <view class="order-goods">
+          <view wx:for="{{item.items}}" wx:for-item="goods" wx:key="id" class="goods-row">
+            <text class="goods-name">{{goods.name}} ×{{goods.num}}</text>
+            <text class="goods-price">¥{{goods.price * goods.num}}</text>
+          </view>
+        </view>
+
+        <view class="order-foot">
+          <view class="order-total">
+            <text class="total-label">合计</text>
+            <view class="total-price-row">
+              <text class="price-symbol">¥</text>
+              <text class="total-num">{{item.totalPrice}}</text>
+            </view>
+          </view>
+          <view class="order-actions">
+            <button wx:if="{{item.status === '待取餐'}}" class="act-btn act-done" data-id="{{item.orderNo}}" bindtap="markDone" hover-class="btn-hover">标记完成</button>
+            <button class="act-btn act-reorder" data-id="{{item.orderNo}}" bindtap="reorder" hover-class="btn-hover">再来一单</button>
+            <button class="act-btn act-del" data-id="{{item.orderNo}}" bindtap="removeOrder" hover-class="btn-hover">删除</button>
+          </view>
+        </view>
+      </view>
+      <view class="list-tip">— 已经到底啦 —</view>
+    </scroll-view>
+
+    <!-- 底部清空栏 -->
+    <view class="clear-bar safe-bottom">
+      <button class="clear-all-btn" bindtap="clearAll" hover-class="btn-hover">清空全部订单</button>
+    </view>
+  </block>
+</view>

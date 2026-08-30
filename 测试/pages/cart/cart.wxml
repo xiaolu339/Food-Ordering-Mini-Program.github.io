@@ -1,0 +1,45 @@
+<!--pages/cart/cart.wxml-->
+<view class="page">
+  <!-- 空状态 -->
+  <view wx:if="{{cartList.length === 0}}" class="empty">
+    <text class="empty-emoji">🛒</text>
+    <text class="empty-title">购物车空空如也~</text>
+    <text class="empty-sub">去挑选几道喜欢的菜吧</text>
+    <button class="empty-btn" bindtap="goHome" hover-class="btn-hover">去点餐</button>
+  </view>
+
+  <block wx:else>
+    <scroll-view class="cart-list" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{cartList}}" wx:key="id" class="cart-item">
+        <image class="cart-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="cart-info">
+          <view class="cart-name">{{item.name}}</view>
+          <view class="cart-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-num">{{item.price}}</text>
+          </view>
+        </view>
+        <view class="stepper">
+          <button class="step-btn minus-btn" data-id="{{item.id}}" bindtap="minus" hover-class="step-hover">-</button>
+          <text class="step-num">{{item.num}}</text>
+          <button class="step-btn plus-btn" data-id="{{item.id}}" bindtap="plus" hover-class="step-hover">+</button>
+        </view>
+        <button class="del-btn" data-id="{{item.id}}" bindtap="removeItem" hover-class="del-hover">✕</button>
+      </view>
+      <view class="list-tip">— 已经到底啦 —</view>
+    </scroll-view>
+
+    <!-- 底部结算栏 -->
+    <view class="footer safe-bottom">
+      <button class="clear-btn" bindtap="clearCart" hover-class="btn-hover">清空</button>
+      <view class="footer-total">
+        <text class="total-label">合计</text>
+        <view class="total-price-row">
+          <text class="price-symbol">¥</text>
+          <text class="total-num">{{totalPrice}}</text>
+        </view>
+      </view>
+      <button class="submit-btn" bindtap="submit" hover-class="submit-hover">提交订单</button>
+    </view>
+  </block>
+</view>

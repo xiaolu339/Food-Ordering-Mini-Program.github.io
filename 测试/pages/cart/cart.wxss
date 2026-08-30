@@ -1,0 +1,213 @@
+/* pages/cart/cart.wxss */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 空状态 */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 120rpx;
+}
+.empty-emoji {
+  font-size: 100rpx;
+}
+.empty-title {
+  margin-top: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #999999;
+}
+.empty-btn {
+  margin-top: 48rpx;
+  width: 240rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff6a00;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 106, 0, 0.35);
+}
+.btn-hover {
+  opacity: 0.8;
+}
+
+/* 购物车列表 */
+.cart-list {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 20rpx;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+.cart-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  background: #f5f5f5;
+}
+.cart-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+.cart-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cart-price {
+  margin-top: 10rpx;
+  color: #ff5000;
+  display: flex;
+  align-items: baseline;
+}
+.price-symbol {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.price-num {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-left: 10rpx;
+}
+.step-btn {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 34rpx;
+  line-height: 1;
+}
+.minus-btn {
+  background: #fff3e8;
+  color: #ff6a00;
+  border: 1rpx solid #ffd9b8;
+}
+.plus-btn {
+  background: #ff6a00;
+  color: #ffffff;
+  box-shadow: 0 4rpx 10rpx rgba(255, 106, 0, 0.3);
+}
+.step-num {
+  min-width: 52rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.step-hover {
+  opacity: 0.7;
+}
+.del-btn {
+  width: 56rpx;
+  height: 56rpx;
+  margin-left: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cccccc;
+  font-size: 30rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+.del-hover {
+  color: #ff4d4f;
+  background: #fff1f0;
+}
+.list-tip {
+  text-align: center;
+  color: #bbbbbb;
+  font-size: 24rpx;
+  padding: 20rpx 0 40rpx;
+}
+
+/* 底部结算栏 */
+.footer {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-top: 1rpx solid #eeeeee;
+  padding: 16rpx 24rpx;
+}
+.clear-btn {
+  width: 120rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  color: #666666;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  flex-shrink: 0;
+}
+.footer-total {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+.total-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+.total-price-row {
+  display: flex;
+  align-items: baseline;
+  color: #ff5000;
+}
+.total-num {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+.submit-btn {
+  width: 220rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff6a00;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 42rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 106, 0, 0.35);
+  flex-shrink: 0;
+}
+.submit-hover {
+  opacity: 0.85;
+}
